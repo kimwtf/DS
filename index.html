@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nintendo DS – Pink Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{
+  font-family:'DungGeunMo';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+  font-weight:normal;font-style:normal;font-display:swap;
+}
+
+/* ===== Base ===== */
+html,body{
+  height:100%; margin:0;
+  background:url('1.jpg') center/cover no-repeat #ffcce6;
+  font-family:'Press Start 2P','DungGeunMo',monospace; color:#fff;
+  display:flex; justify-content:center; align-items:center; overflow:hidden;
+}
+:root{
+  --pink:#ff69b4; --pink2:#ff8cc2; --pink3:#ffb6d9; --ink:#ff2e97;
+  --panel:#ffb6d9; --bevel-dark:#b74386; --bevel-mid:#d35b9d; --bevel-lite:#ffc6e6;
+  --screen-grad:linear-gradient(#aee1ff,#ffffff);
+}
+
+/* ===== DS Shell ===== */
+.ds{
+  width:760px; height:700px; position:relative; background:var(--panel);
+  border:8px solid var(--pink2);
+  box-shadow: inset 0 0 0 4px var(--bevel-mid), 0 0 0 8px var(--bevel-dark);
+  border-radius:20px; display:flex; flex-direction:column; align-items:center;
+}
+.hinge{
+  width:700px; height:24px; margin:10px 0; background:#ff9acb;
+  border-top:4px solid #ffbce1; border-bottom:4px solid #c95d96;
+  box-shadow: inset 0 4px 0 var(--bevel-lite), inset 0 -4px 0 #993666; border-radius:6px;
+}
+
+/* ===== Screens ===== */
+.screen-well{width:680px; display:flex; justify-content:center; align-items:center; margin:20px 0;}
+.screen{
+  position:relative; width:540px; height:270px; background:var(--screen-grad);
+  border:8px solid #ff9acb; display:flex; align-items:center; justify-content:center; flex-direction:column;
+  box-shadow: 0 0 0 4px var(--pink), inset 0 0 20px #ff9acb; border-radius:8px; overflow:hidden;
+}
+.pixel-ui{font-size:8px; text-align:center; white-space:pre-wrap; color:#333; letter-spacing:.02em}
+.status{font-size:8px; color:#555; margin-top:6px;}
+
+/* Clouds */
+.cloud{position:absolute; background:#fff; border-radius:50%; opacity:.9; animation:float 20s linear infinite;}
+.cloud:before,.cloud:after{content:''; position:absolute; background:#fff; border-radius:50%;}
+.cloud:before{width:60%; height:60%; left:-30%; top:20%;}
+.cloud:after{width:70%; height:70%; right:-35%; top:10%;}
+@keyframes float{0%{transform:translateX(-200px);}100%{transform:translateX(800px);}}
+
+/* ===== Pixel Controls ===== */
+.pixel-menu{display:flex; flex-wrap:wrap; justify-content:center; gap:4px; margin-top:6px;}
+.pixel-btn{
+  font-family:'Press Start 2P','DungGeunMo',monospace; font-size:8px; line-height:1;
+  padding:5px 6px; cursor:pointer; color:var(--pink);
+  background:#fff; border:0; border-radius:0;
+  box-shadow:
+    0 0 0 2px var(--pink),
+    inset 0 0 0 2px #ffffff,
+    0 2px 0 0 var(--bevel-dark),
+    inset 2px 2px 0 var(--bevel-lite),
+    inset -2px -2px 0 var(--bevel-mid);
+}
+.pixel-menu label{display:inline-flex; align-items:center; gap:4px; color:#333; font-size:8px;}
+input,button,select{font-family:'Press Start 2P','DungGeunMo',monospace}
+
+/* Inputs */
+input[type="color"]{
+  -webkit-appearance:none; appearance:none; width:16px; height:16px; padding:0; border:0; background:#fff;
+  box-shadow: 0 0 0 2px var(--pink), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+}
+input[type="color"]::-webkit-color-swatch{border:none;}
+input[type="color"]::-webkit-color-swatch-wrapper{padding:0;}
+
+input[type="range"]{
+  -webkit-appearance:none; appearance:none; width:120px; height:14px; background:transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:6px; background:repeating-linear-gradient(90deg,#fff 0 6px,#ffe6f3 6px 12px);
+  box-shadow:0 0 0 2px var(--pink), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:10px; height:10px; margin-top:-2px; background:#ff99cc;
+  box-shadow:0 0 0 2px var(--pink), inset 2px 2px 0 #ffd3e8, inset -2px -2px 0 #e07ab2;
+}
+
+/* Canvas */
+.canvas-wrap{
+  border:4px solid var(--pink); margin-top:6px; display:inline-block; background:#fff;
+  box-shadow: inset 0 0 0 2px #fff, inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+}
+canvas{width:220px; height:165px; image-rendering:pixelated; display:none;}
+
+/* ===== D-pad & ABXY ===== */
+.dpad-cross{position:absolute; bottom:70px; left:10px; width:70px; height:70px;}
+.dpad-cross .btn{
+  position:absolute; width:20px; height:20px; background:#ffe6f3; color:#ff3a9f; font-size:8px;
+  border-radius:0; border:0; cursor:pointer;
+  box-shadow: 0 0 0 2px var(--pink2), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+  display:flex; align-items:center; justify-content:center;
+}
+.dpad-cross .up{top:0; left:50%; transform:translate(-50%,0);}
+.dpad-cross .down{bottom:0; left:50%; transform:translate(-50%,0);}
+.dpad-cross .left{left:0; top:50%; transform:translate(0,-50%);}
+.dpad-cross .right{right:0; top:50%; transform:translate(0,-50%);}
+.dpad-cross .center{left:50%; top:50%; transform:translate(-50%, -50%); width:10px; height:10px; background:var(--pink);}
+
+.buttons{position:absolute; bottom:70px; right:15px; width:90px; height:90px;}
+.buttons button{
+  position:absolute; width:20px; height:20px; border-radius:50%; color:#fff; font-size:8px; cursor:pointer; border:0;
+  box-shadow:0 0 0 2px var(--pink2), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+}
+.buttons .x{left:50%; top:2px; transform:translate(-50%,0); background:#ff69b4;}
+.buttons .y{left:10px; top:50%; transform:translate(0,-50%); background:#ff99cc;}
+.buttons .a{right:10px; top:50%; transform:translate(0,-50%); background:#ff85b4;}
+.buttons .b{left:50%; bottom:2px; transform:translate(-50%,0); background:#ffb6d9;}
+
+/* Sleep */
+.sleep-overlay{
+  position:absolute; inset:0; border-radius:12px; background:rgba(0,0,0,.55); backdrop-filter:blur(2px);
+  display:none; align-items:center; justify-content:center; z-index:10; cursor:pointer;
+}
+.sleep-overlay .msg{
+  color:#fff; font-size:9px; text-align:center;
+  background:rgba(255,105,180,.25);
+  padding:8px 10px;
+  box-shadow:0 0 0 2px var(--pink), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+  white-space:pre-wrap;
+}
+
+/* INFO card */
+.info-card{
+  width:460px; max-width:90%; max-height:140px; overflow:auto; margin-top:4px;
+  background:#fff; color:#333; text-align:left;
+  box-shadow:0 0 0 2px var(--pink), inset 2px 2px 0 var(--bevel-lite), inset -2px -2px 0 var(--bevel-mid);
+  padding:8px 10px; border-radius:0;
+  font-size:7px; line-height:1.4;
+}
+
+/* Back button disabled state & tiny shake */
+.pixel-btn[data-disabled="true"]{opacity:.6; cursor:not-allowed;}
+@keyframes tiny-shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-2px)}
+  75%{transform:translateX(2px)}
+}
+</style>
+
+<!-- 안전한 기본 투명도 (보이도록) -->
+<style id="ds-opacity">
+  .ds { opacity: 0.98; transition: opacity 0.2s ease; }
+  .ds:hover { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- 사이트 전체 왼쪽 상단 고정 BACK 버튼 -->
+<button class="pixel-btn" id="backGlobal"
+        style="position:fixed; top:14px; left:14px; z-index:9999; cursor:pointer;"
+        title="이전 페이지로 이동">
+  ⟵ BACK
+</button>
+
+<div class="ds" id="ds">
+  <!-- Top screen -->
+  <div class="screen-well">
+    <div class="screen" id="topScreen">
+      <div class="cloud" style="width:60px;height:30px;top:40px;left:-100px;animation-delay:0s"></div>
+      <div class="cloud" style="width:80px;height:40px;top:100px;left:-200px;animation-delay:5s"></div>
+      <div class="cloud" style="width:100px;height:50px;top:150px;left:-300px;animation-delay:10s"></div>
+      <div class="pixel-ui">TOP SCREEN\n[PINK CLOUD MODE]</div>
+      <div class="status" id="clock">--:--</div>
+    </div>
+  </div>
+  <div class="hinge"></div>
+
+  <!-- Bottom screen -->
+  <div class="screen-well">
+    <div class="screen" id="bottomScreen">
+      <div class="pixel-ui" id="bottomTitle">BOTTOM SCREEN\nHOME MENU</div>
+
+      <div id="homeMenu" class="pixel-menu">
+        <button class="pixel-btn" id="btnDraw">✏️ DRAW</button>
+        <button class="pixel-btn" id="btnGame">🎮 GAME</button>
+        <button class="pixel-btn" id="btnInfo">ℹ️ INFO</button>
+        <button class="pixel-btn" id="btnSleep">🌙 SLEEP</button>
+      </div>
+
+      <div id="appBar" class="pixel-menu" style="display:none;">
+        <button class="pixel-btn" id="btnBackHome">⬅️ BACK</button>
+        <button class="pixel-btn" id="btnSleep2">🌙 SLEEP</button>
+      </div>
+
+      <div id="appArea" class="pixel-ui" style="margin-top:4px;">SELECT AN APP</div>
+
+      <div id="drawTools" class="pixel-menu" style="display:none;">
+        <label>색 <input type="color" id="color" value="#ff2e97"></label>
+        <label>두께 <input type="range" id="size" min="1" max="12" value="3"></label>
+        <button class="pixel-btn" id="eraserToggle">지우개(E)</button>
+        <button class="pixel-btn" id="clearBtn">전체지우기(C)</button>
+        <button class="pixel-btn" id="saveBtn">PNG 저장(S)</button>
+      </div>
+
+      <div id="gameHud" class="pixel-menu" style="display:none;">
+        <span class="pixel-ui" id="scoreText">SCORE: 0</span>
+      </div>
+
+      <div class="canvas-wrap"><canvas id="pad" width="256" height="192"></canvas></div>
+    </div>
+  </div>
+
+  <div class="dpad-cross" id="dpad">
+    <button class="btn up" data-dir="up">▲</button>
+    <button class="btn down" data-dir="down">▼</button>
+    <button class="btn left" data-dir="left">◀</button>
+    <button class="btn right" data-dir="right">▶</button>
+    <div class="btn center"></div>
+  </div>
+  <div class="buttons">
+    <button class="x" data-k="X">X</button>
+    <button class="y" data-k="Y">Y</button>
+    <button class="a" data-k="A">A</button>
+    <button class="b" data-k="B">B</button>
+  </div>
+
+  <div class="sleep-overlay" id="sleepOverlay">
+    <div class="msg">💤 SLEEP MODE
+(아무 곳이나 클릭/탭 또는 키 입력으로 해제)</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ===== Utility: safe query ===== */
+  const $ = s => document.querySelector(s);
+  const on = (el,ev,fn) => el && el.addEventListener(ev,fn);
+
+  /* Clock */
+  const clock = $('#clock');
+  setInterval(()=>{
+    const n=new Date();
+    if(clock) clock.textContent = String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
+  },1000);
+
+  /* Elements & State */
+  const pad = $('#pad');
+  const ctx = pad.getContext('2d'); ctx.imageSmoothingEnabled = false;
+
+  const homeMenu = $('#homeMenu'), appBar = $('#appBar');
+  const bottomTitle = $('#bottomTitle'), appArea = $('#appArea');
+  const sleepOverlay = $('#sleepOverlay');
+  const drawTools = $('#drawTools'), gameHud = $('#gameHud');
+
+  let currentApp = null, sleeping = false;
+
+  function show(el, disp='block'){ if(el) el.style.display = disp; }
+  function hide(el){ if(el) el.style.display = 'none'; }
+
+  /* Navigation */
+  function openHome(){
+    stopGameLoop(); currentApp=null;
+    if(bottomTitle) bottomTitle.textContent='BOTTOM SCREEN\\nHOME MENU';
+    if(appArea) appArea.textContent='SELECT AN APP';
+    show(homeMenu,'flex'); hide(appBar); hide(drawTools); hide(gameHud); hide(pad);
+  }
+  function openApp(name){
+    if(sleeping) return;
+    stopGameLoop(); currentApp=name;
+    hide(homeMenu); show(appBar,'flex');
+    if(name==='draw'){
+      if(bottomTitle) bottomTitle.textContent='BOTTOM SCREEN\\nDRAW';
+      if(appArea) appArea.textContent='그리기 | 지우개(E) · 전체지우기(C) · 저장(S)';
+      drawInit();
+    }else if(name==='game'){
+      if(bottomTitle) bottomTitle.textContent='BOTTOM SCREEN\\nGAME';
+      if(appArea) appArea.textContent='별 먹기 | D-pad 이동 · A=대시 · B=일시정지 · X=리셋';
+      gameInit();
+    }else{
+      if(bottomTitle) bottomTitle.textContent='BOTTOM SCREEN\\nINFO';
+      if(appArea) appArea.innerHTML =
+        '<div class="info-card"> 현재는 닌텐도 스위치가 대세지만, 한 세대 전에는 ‘닌텐도 DS’가 어린아이들과 청소년들 사이에서 가장 인기 있는 게임기였다. 접으면 작은 폴더처럼 생긴 이 휴대용 게임기는 위아래 두 개의 화면을 갖추고 있었고, 아래 화면은 터치 기능을 지원해 전용 터치펜으로 조작할 수 있었다. 게임에 따라 펜을 필수적으로 사용하기도 했고, 단순히 버튼만으로 즐길 수도 있어 플레이 방식에 변화를 주었다. 그 시절에는 스마트폰이 지금처럼 보급되지 않았기에, 아이들에게 DS는 단순한 게임기가 아니라 일상 속에서 가장 가까운 전자기기이자 친구 같은 존재였다.<br><br> 이 감성을 특별하게 만드는 것은 무엇보다도 작은 화면 속 픽셀감이다. 지금의 고해상도 스마트폰 화면이나 PC 그래픽과는 달리, DS 게임 화면은 조금 거칠고 픽셀처럼 보였지만 오히려 그 점이 아기자기한 매력을 더해주었다. 손바닥만 한 화면 속에서 귀여운 캐릭터들이 움직이는 모습을 바라보고 있으면, 마치 ‘나만의 작은 세상’을 들여다보는 듯한 기분이 들었다.<br><br> 그 시절의 DS는 단순히 게임기를 넘어, 어린 시절의 감성과 추억을 담는 매개체였다. 전원을 켜는 순간 화면이 밝아지고, 특유의 효과음과 함께 펼쳐지는 세계는 현실과는 조금 다른 또 하나의 공간이었다. 그곳에서 시간을 보내는 경험은 몽글몽글한 정서를 불러일으켰고, 지금은 쉽게 느낄 수 없는 따뜻한 낭만으로 남아 있다. </div>';
+      hide(drawTools); hide(gameHud); hide(pad);
+    }
+  }
+
+  /* Buttons wire */
+  on($('#btnDraw'),'click', ()=>openApp('draw'));
+  on($('#btnGame'),'click', ()=>openApp('game'));
+  on($('#btnInfo'),'click', ()=>openApp('info'));
+  on($('#btnSleep'),'click', ()=>toggleSleep());
+  on($('#btnSleep2'),'click', ()=>toggleSleep());
+  on($('#btnBackHome'),'click', ()=>openHome());
+
+  /* Sleep */
+  function toggleSleep(forceOff=false){
+    sleeping = forceOff ? false : !sleeping;
+    if(sleepOverlay) sleepOverlay.style.display = sleeping ? 'flex' : 'none';
+    if(sleeping) stopGameLoop(); else if(currentApp==='game') startGameLoop();
+  }
+  on(sleepOverlay,'click', ()=>toggleSleep(true));
+  addEventListener('keydown', ()=>{ if(sleeping) toggleSleep(true); });
+  addEventListener('pointerdown', ()=>{ if(sleeping) toggleSleep(true); });
+
+  /* ===== DRAW ===== */
+  let drawing=false, erasing=false;
+  function drawInit(){
+    show(pad); show(drawTools,'flex'); hide(gameHud);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height);
+
+    const colorEl=$('#color'), sizeEl=$('#size');
+    const eraserToggle=$('#eraserToggle'), clearBtn=$('#clearBtn'), saveBtn=$('#saveBtn');
+
+    on(eraserToggle,'click',()=>{ erasing=!erasing; eraserToggle.textContent = erasing?'펜(E)':'지우개(E)'; });
+    on(clearBtn,'click',()=>{ ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height); });
+    on(saveBtn,'click',()=>{ const a=document.createElement('a'); a.href=pad.toDataURL('image/png'); a.download='draw.png'; a.click(); });
+
+    const pos=e=>{ const r=pad.getBoundingClientRect(); return {x:Math.floor((e.clientX-r.left)/r.width*pad.width), y:Math.floor((e.clientY-r.top)/r.height*pad.height)}; };
+    const dot=(x,y)=>{ ctx.fillStyle=erasing?'#fff':(colorEl?.value||'#ff2e97'); ctx.beginPath(); ctx.arc(x,y,+(sizeEl?.value||3)/2,0,Math.PI*2); ctx.fill(); };
+
+    on(pad,'pointerdown',e=>{ if(sleeping) return; drawing=true; pad.setPointerCapture(e.pointerId); const {x,y}=pos(e); dot(x,y); });
+    on(pad,'pointermove',e=>{ if(!drawing||sleeping) return; const {x,y}=pos(e); dot(x,y); });
+    on(pad,'pointerup',()=>drawing=false);
+    on(pad,'pointercancel',()=>drawing=false);
+  }
+
+  /* ===== GAME (collect star) ===== */
+  let gx,gy,gdx,gdy,speed,paused,score,star,loopId;
+  const scoreText=$('#scoreText');
+
+  function gameInit(){
+    hide(drawTools); show(gameHud,'flex'); show(pad);
+    gameReset(); startGameLoop();
+  }
+  function gameReset(){
+    gx=20; gy=20; gdx=0; gdy=0; speed=1.5; paused=false; score=0;
+    star=randStar(); if(scoreText) scoreText.textContent='SCORE: 0'; drawFrame();
+  }
+  function randStar(){ return {x:10+Math.random()*(pad.width-20), y:10+Math.random()*(pad.height-20)}; }
+  function startGameLoop(){
+    if(loopId) cancelAnimationFrame(loopId);
+    const step=()=>{
+      if(currentApp!=='game'||sleeping) return;
+      if(!paused){
+        gx+=gdx; gy+=gdy;
+        if(gx<3)gx=3; if(gy<3)gy=3; if(gx>pad.width-3)gx=pad.width-3; if(gy>pad.height-3)gy=pad.height-3;
+        if(Math.hypot(gx-star.x,gy-star.y)<6){ score++; if(scoreText) scoreText.textContent='SCORE: '+score; star=randStar(); }
+      }
+      drawFrame(); loopId=requestAnimationFrame(step);
+    };
+    loopId=requestAnimationFrame(step);
+  }
+  function stopGameLoop(){ if(loopId){ cancelAnimationFrame(loopId); loopId=null; } }
+  function drawFrame(){
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height);
+    ctx.strokeStyle='#ffe0f1';
+    for(let i=0;i<pad.width;i+=8){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,pad.height); ctx.stroke(); }
+    for(let j=0;j<pad.height;j+=8){ ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(pad.width,j); ctx.stroke(); }
+
+    // star
+    ctx.fillStyle='#ff69b4'; ctx.beginPath();
+    for(let i=0;i<5;i++){
+      const a=-Math.PI/2+i*2*Math.PI/5, r1=5, r2=2.5;
+      const x1=star.x+Math.cos(a)*r1, y1=star.y+Math.sin(a)*r1;
+      const a2=a+Math.PI/5, x2=star.x+Math.cos(a2)*r2, y2=star.y+Math.sin(a2)*r2;
+      i?ctx.lineTo(x1,y1):ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+    }
+    ctx.closePath(); ctx.fill();
+
+    // player
+    ctx.fillStyle='#ff2e97'; ctx.fillRect(gx-3,gy-3,6,6);
+
+    if(paused){
+      ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(0,0,pad.width,pad.height);
+      ctx.fillStyle='#000'; ctx.fillText('PAUSED',110,100);
+    }
+  }
+
+  /* D-pad pointer */
+  const dpad=$('#dpad');
+  on(dpad,'pointerdown',e=>{
+    if(sleeping||currentApp!=='game') return;
+    const d=e.target.dataset.dir; if(!d) return;
+    if(d==='left') gdx=-speed;
+    if(d==='right') gdx= speed;
+    if(d==='up') gdy=-speed;
+    if(d==='down') gdy= speed;
+  });
+  on(dpad,'pointerup',e=>{
+    if(currentApp!=='game') return;
+    const d=e.target.dataset.dir; if(!d) return;
+    if(d==='left'||d==='right') gdx=0;
+    if(d==='up'||d==='down') gdy=0;
+  });
+
+  /* ABXY (buttons & keyboard) */
+  document.querySelectorAll('.buttons button').forEach(b=>{
+    on(b,'click',()=>pressButton(b.dataset.k));
+  });
+  addEventListener('keydown',e=>{
+    if(sleeping) return;
+    const k=e.key.toLowerCase();
+    if(currentApp==='draw'){
+      if(k==='e') $('#eraserToggle')?.click();
+      if(k==='c') $('#clearBtn')?.click();
+      if(k==='s'){ e.preventDefault(); $('#saveBtn')?.click(); }
+    }else if(currentApp==='game'){
+      if(k==='arrowleft'||k==='a') gdx=-speed;
+      if(k==='arrowright'||k==='d') gdx= speed;
+      if(k==='arrowup'||k==='w') gdy=-speed;
+      if(k==='arrowdown'||k==='s') gdy= speed;
+      if(k===' ') pressButton('A');
+      if(k==='b') pressButton('B');
+      if(k==='x') pressButton('X');
+    }
+  });
+  addEventListener('keyup',e=>{
+    const k=e.key.toLowerCase();
+    if(currentApp!=='game') return;
+    if(k==='arrowleft'||k==='a'||k==='arrowright'||k==='d') gdx=0;
+    if(k==='arrowup'||k==='w'||k==='arrowdown'||k==='s') gdy=0;
+  });
+
+  function pressButton(label){
+    if(sleeping){ toggleSleep(true); return; }
+    if(currentApp==='draw'){
+      if(label==='B'){ ctx.fillStyle='#fff'; ctx.fillRect(0,0,pad.width,pad.height); }
+    }else if(currentApp==='game'){
+      if(label==='A'){ gdx*=1.8; gdy*=1.8; }
+      if(label==='B'){ paused=!paused; if(!paused && !loopId) startGameLoop(); }
+      if(label==='X'){ gameReset(); }
+    }
+  }
+
+  /* ===== Global Back (history → referrer → close) ===== */
+  (function(){
+    const btn = $('#backGlobal');
+    const hasHistoryBack = () => history.length > 1;
+    const hasReferrer    = () => !!document.referrer && document.referrer !== location.href;
+    const canScriptClose = () => !!(window.opener && !window.opener.closed);
+
+    function updateBackState(){
+      const ok = hasHistoryBack() || hasReferrer() || canScriptClose();
+      if (!btn) return;
+      btn.dataset.disabled = ok ? "false" : "true";
+      btn.title = ok ? "이전 페이지로 이동" : "되돌아갈 페이지가 없어요";
+      btn.style.cursor = ok ? 'pointer' : 'not-allowed';
+    }
+
+    function goBack(){
+      if (hasHistoryBack()) { history.back(); return; }
+      if (hasReferrer())    { location.href = document.referrer; return; }
+      if (canScriptClose()) { window.close(); return; }
+      try { window.open('', '_self'); window.close(); } catch(e){}
+      // tiny feedback
+      if (btn && typeof btn.animate === 'function') {
+        btn.animate(
+          [{transform:'translateX(0)'},{transform:'translateX(-2px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}],
+          {duration:220,iterations:1}
+        );
+      }
+    }
+
+    on(btn,'click', (e)=>{ e.preventDefault(); goBack(); });
+    // Keyboard shortcuts: Alt+← (Win) / ⌘+[ (Mac)
+    addEventListener('keydown', (e)=>{
+      if ((e.altKey && e.key === 'ArrowLeft') || (e.metaKey && e.key === '[')) {
+        e.preventDefault(); goBack();
+      }
+    });
+
+    addEventListener('pageshow', updateBackState);
+    addEventListener('popstate', updateBackState);
+    updateBackState();
+  })();
+
+  /* Boot */
+  openHome();
+
+})();
+
+/* 마지막 안전장치: 에러 로깅(실행은 계속) */
+window.addEventListener('error', (e)=>{
+  console.warn('[DS Pink] Script error:', e.message);
+});
+</script>
+</body>
+</html>
